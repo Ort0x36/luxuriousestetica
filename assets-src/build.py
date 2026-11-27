@@ -4,7 +4,7 @@ O _ferramentas/publicar.py troca SITE sozinho pelo domínio real da Vercel."""
 import pathlib
 HERE = pathlib.Path(__file__).resolve().parent; SITE_DIR = HERE.parent
 SITE = "https://luxuriousestetica.vercel.app/"
-OG_VER = 1
+OG_VER = 2
 PREVIEW = True   # noindex enquanto for prévia
 
 # Logo redesenhado em vetor a partir da arte original (docs/fb/img1.jpg) por logo_trace.py.
@@ -16,6 +16,8 @@ ANEL = (HERE / "logo-anel.svg").read_text(encoding="utf-8").strip()       # só 
 I = {
  "MARCA": MARCA,
  "COMPLETO": COMPLETO,
+ "OROLOGIO": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ "ACCESSO": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><path d="M11 8v6h5l2 5M11 11h5"/><path d="M8.5 11.5a5 5 0 1 0 7 6"/></svg>',
  "STELLE": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.4 1.4-6.6-5-4.5 6.6-.7z"/></svg>' * 5,
  "ANEL": ANEL,
  "WA": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>',

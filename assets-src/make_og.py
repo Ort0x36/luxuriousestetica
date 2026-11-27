@@ -7,23 +7,23 @@ HERE = pathlib.Path(__file__).resolve().parent; IMG = (HERE.parent / "img").as_u
 LOGO = (HERE / "logo-full.svg").read_text(encoding="utf-8")
 STAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="#1D1A18"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.4 1.4-6.6-5-4.5 6.6-.7z"/></svg>' * 5
 HTML = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500&family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
-<style>*{{margin:0;padding:0;box-sizing:border-box}} body{{width:1200px;height:630px;overflow:hidden;background:#F5F0E8;color:#1D1A18;font-family:'Hanken Grotesk'}}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>*{{margin:0;padding:0;box-sizing:border-box}} body{{width:1200px;height:630px;overflow:hidden;background:#F7F2EC;color:#2A2220;font-family:'Plus Jakarta Sans'}}
 .l{{position:absolute;left:64px;top:40px;width:560px}}
 .logo{{width:190px;color:#1D1A18}} .logo svg{{width:100%;height:auto;display:block}}
-h1{{font:400 48px/1.05 'Libre Caslon Display';margin-top:24px;letter-spacing:-.01em}}
-h1 em{{font-style:italic}}
-.sub{{font:500 19px/1 Antonio;letter-spacing:.3em;text-transform:uppercase;color:#6E6760;margin-top:22px}}
-.voto{{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid #CFC6B9;width:420px}}
-.voto b{{font:400 46px/1 'Libre Caslon Display'}} .voto small{{display:block;font:500 15px/1 Antonio;letter-spacing:.24em;text-transform:uppercase;color:#6E6760;margin-top:6px}}
-.r{{position:absolute;right:0;top:0;width:520px;height:630px;overflow:hidden}}
+h1{{font:400 56px/1 'Instrument Serif';margin-top:24px;letter-spacing:-.01em}}
+h1 em{{font-style:italic;color:#9C5F55}}
+.sub{{font:600 15px/1 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:#6E6760;margin-top:22px}}
+.voto{{display:flex;align-items:center;gap:14px;margin-top:26px}}
+.voto b{{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#2A2220;color:#FDFBF8;font:400 30px/1 'Instrument Serif'}} .voto small{{display:block;font:500 15px/1 'Plus Jakarta Sans';letter-spacing:.02em;text-transform:uppercase;color:#6E6760;margin-top:6px}}
+.r{{position:absolute;right:56px;top:40px;width:400px;height:550px;overflow:hidden;clip-path:path('M200 0C320 0 400 110 400 242V495C400 525 375 550 345 550H55C25 550 0 525 0 495V242C0 110 80 0 200 0Z')}}
 .r img{{width:100%;height:100%;object-fit:cover;object-position:55% 50%}}
-.tag{{position:absolute;right:24px;bottom:24px;background:#F5F0E8;padding:10px 14px;font:500 15px/1.35 Antonio;letter-spacing:.2em;text-transform:uppercase}}
-.tag span{{display:block;color:#6E6760}}
+.tag{{position:absolute;left:24px;bottom:22px;background:#FDFBF8;border-radius:14px;padding:10px 14px;font:400 24px/1.1 'Instrument Serif'}}
+.tag span{{display:block;font:600 11px/1.3 'Plus Jakarta Sans';letter-spacing:.12em;text-transform:uppercase;color:#76665F}}
 </style></head><body>
 <div class="l"><div class="logo">{LOGO}</div>
-<h1>Semipermanente rinforzato, refill gel e <em>ricostruzione</em> a Termoli</h1>
-<p class="sub">Via Corsica 66D &nbsp;/&nbsp; Domenico Di Niro</p>
+<h1>Unghie lucide, curate, <em>fatte per durare.</em></h1>
+<p class="sub">Nail artist a Termoli &nbsp;/&nbsp; Via Corsica 66D</p>
 <div class="voto"><b>5,0</b><div><div>{STAR}</div><small>30 recensioni su Google</small></div></div></div>
 <div class="r"><img src="{IMG}/latte-lungo.jpg"><div class="tag"><span>Semipermanente rinforzato</span>Milky White</div></div>
 </body></html>"""
