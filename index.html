@@ -49,7 +49,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:var(--avorio);color:var(--ink);font:400 17.5px/1.7 var(--sans);word-spacing:.09em;letter-spacing:.003em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -95,6 +95,13 @@ section{position:relative}
 .menu a{font:500 15px/1 var(--sans);text-decoration:none;padding:12px 14px;border-radius:999px;transition:background .25s}
 .menu a:not(.btn):hover{background:rgba(42,34,32,.06)}
 .menu .btn{min-height:46px;padding:12px 20px;margin-left:8px}
+.panino{display:none;position:relative;z-index:2;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linea);background:var(--latte);cursor:pointer;place-items:center}
+.panino i{position:absolute;left:14px;right:14px;height:1.8px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease),opacity .25s,top .4s var(--ease)}
+.panino i:nth-child(1){top:17px}.panino i:nth-child(2){top:23px}.panino i:nth-child(3){top:29px}
+.panino[aria-expanded=true] i:nth-child(1){top:23px;transform:rotate(45deg)}
+.panino[aria-expanded=true] i:nth-child(2){opacity:0}
+.panino[aria-expanded=true] i:nth-child(3){top:23px;transform:rotate(-45deg)}
+.menu .solo-cel{display:none}
 
 /* apertura */
 .apertura{min-height:100vh;min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;overflow:hidden;isolation:isolate}
@@ -260,8 +267,13 @@ dialog.zoom::backdrop{background:rgba(25,20,18,.78);backdrop-filter:blur(6px)}
 .tinta{width:30px;height:30px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:transform .3s var(--ease)}
 .tinta[aria-pressed=true]{transform:scale(1.18);box-shadow:0 0 0 2px var(--latte),0 0 0 4px var(--ink)}
 .campi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.campi label{display:flex;flex-direction:column;gap:6px;font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.campi input,.campi select{min-height:50px;padding:10px 14px;border:1.5px solid var(--linea);border-radius:16px;background:var(--avorio);font:500 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);width:100%}
+.campi label{min-width:0;display:flex;flex-direction:column;gap:6px;font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.campi input,.campi select{display:block;box-sizing:border-box;min-width:0;max-width:100%;height:50px;-webkit-appearance:none;appearance:none;min-height:50px;padding:10px 14px;border:1.5px solid var(--linea);border-radius:16px;background:var(--avorio);font:500 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);width:100%}
+.campi select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2220' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;text-overflow:ellipsis}
+.campi input[type=date]{line-height:28px;text-align:left}
+.campi input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.campi input[type=date]::-webkit-datetime-edit{padding:0}
+.campi input[type=date]::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
 .cursore{margin-top:22px}
 .cursore label{display:flex;justify-content:space-between;font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .cursore output{font:400 22px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -331,7 +343,25 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .laboratorio{grid-template-columns:minmax(0,1fr)}
   .dito{max-width:170px}
 }
-@media (max-width:820px){ .menu a:not(.btn){display:none} }
+@media (max-width:900px){
+  .panino{display:grid}
+  .marchio{position:relative;z-index:2}
+  .menu{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:104px 24px calc(28px + env(safe-area-inset-bottom));
+    background:var(--avorio);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility .45s}
+  .menu.aperto{visibility:visible;opacity:1;transform:none}
+  .menu a:not(.btn){display:flex;justify-content:space-between;align-items:center;font:400 clamp(34px,9vw,46px)/1.1 var(--serif);word-spacing:0;padding:16px 4px;border-radius:0;border-bottom:1px solid var(--linea);
+    opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+  .menu a:not(.btn)::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--rosa);border-top:1.5px solid var(--rosa);transform:rotate(45deg);margin-right:8px}
+  .menu.aperto a:not(.btn){opacity:1;transform:none}
+  .menu.aperto a:nth-child(1){transition-delay:.05s}.menu.aperto a:nth-child(2){transition-delay:.1s}.menu.aperto a:nth-child(3){transition-delay:.15s}.menu.aperto a:nth-child(4){transition-delay:.2s}.menu.aperto a:nth-child(5){transition-delay:.25s}
+  .menu .btn{display:inline-flex;margin:28px 0 0;min-height:56px;font-size:16.5px}
+  .menu .solo-cel{display:block;margin-top:auto;padding-top:28px;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .menu .solo-cel a{display:inline!important;font:inherit!important;padding:0!important;border:0!important;opacity:1!important;transform:none!important;text-decoration:underline;text-underline-offset:3px}
+  .menu .solo-cel a::after{display:none}
+  .testata.menu-su{background:var(--avorio);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.bloccato{overflow:hidden}
+  body.bloccato .barra-cel{opacity:0;visibility:hidden;transform:translateY(24px)}
+}
 @media (max-width:980px){ .binario{--per:2;--gap:20px} }
 @media (max-width:640px){
   body{font-size:16.5px}
@@ -342,7 +372,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .cartellino{min-width:0;right:0;bottom:2%;padding:10px 12px}
   .cartellino b{font-size:21px}
   .marchio span{font-size:12.5px;letter-spacing:.12em}
-  .menu .btn{display:none}
   .opzioni{grid-template-columns:minmax(0,1fr)}
   .carta{min-height:0;border-radius:28px}
   .risultato{grid-template-columns:96px minmax(0,1fr);gap:18px}
@@ -354,7 +383,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .zoom .testo{padding:24px 22px 28px}
   .zoom h3{font-size:34px}
   .campi{grid-template-columns:minmax(0,1fr)}
-  .barra-cel{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;padding:8px;background:rgba(253,251,248,.94);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 14px 40px -14px rgba(42,34,32,.45)}
+  .barra-cel{transition:opacity .3s,transform .4s var(--ease),visibility .3s;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;padding:8px;background:rgba(253,251,248,.94);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 14px 40px -14px rgba(42,34,32,.45)}
   .barra-cel .btn{min-height:48px;padding:10px;font-size:15px}
   .piede{padding-bottom:120px}
   .toast{bottom:92px}
@@ -376,13 +405,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <header class="testata" id="testata">
   <div class="wrap">
     <a class="marchio" href="#inizio" aria-label="Luxurious Estetica, torna all'inizio"><svg viewBox="328 237 307 485" role="img" aria-label="LE"><path fill="currentColor" fill-rule="evenodd" d="M374.1 718.2C372.0 717.7 370.0 717.1 369.8 716.9C369.4 716.6 369.5 715.9 370.5 713.5C370.9 712.5 372.0 709.7 372.9 707.4C373.8 705.0 375.2 701.5 375.9 699.6C379.4 690.9 380.4 688.3 382.1 683.8C383.2 681.1 384.2 678.4 384.5 677.8C384.8 677.1 385.5 675.3 386.1 673.6C386.8 672.0 387.8 669.4 388.4 667.9C389.5 665.1 390.9 661.6 394.7 651.6C398.0 643.3 398.9 641.0 401.7 634.0C403.1 630.4 404.6 626.5 405.0 625.5C406.3 622.2 410.5 611.5 412.5 606.4C413.6 603.6 415.0 600.1 415.6 598.5C418.7 590.6 424.3 576.3 426.1 571.6C427.3 568.7 428.9 564.6 429.7 562.4C430.6 560.2 431.7 557.3 432.3 556.0C432.8 554.7 434.0 551.5 435.0 549.0C436.0 546.5 437.0 543.9 437.2 543.4C438.0 541.5 439.9 541.6 413.6 541.7C387.9 541.7 371.5 542.0 342.6 543.1C337.8 543.3 333.7 543.4 333.4 543.2C332.3 542.8 331.0 540.5 331.4 539.8C331.9 539.0 334.4 538.1 337.1 537.6C346.5 536.2 353.6 531.3 357.4 523.6C358.8 520.8 359.4 518.3 359.6 513.6C360.8 490.2 361.0 486.2 361.3 475.2C362.4 434.1 361.9 382.9 359.8 337.2C359.3 327.7 358.7 325.0 356.5 321.5C352.3 315.0 345.7 311.0 337.0 309.6C333.8 309.1 333.0 308.7 331.7 306.9C330.8 305.7 330.8 305.1 331.7 304.6C333.1 303.9 334.5 303.8 338.8 304.0C341.2 304.1 345.5 304.4 348.5 304.5C351.5 304.7 356.0 304.8 358.6 304.9C361.2 305.0 366.9 305.1 371.2 305.3C379.0 305.5 401.7 306.0 414.2 306.1C419.6 306.2 420.5 306.2 421.1 306.6C422.0 307.2 423.5 309.3 423.4 309.9C423.3 310.7 421.0 311.7 419.2 311.7C416.0 311.7 411.2 312.8 408.3 314.1C406.0 315.2 404.8 316.1 402.4 318.3C400.4 320.1 398.7 322.8 397.6 325.8C397.2 327.1 397.2 328.3 397.1 410.2C397.1 459.1 397.0 499.7 396.8 508.8C396.6 523.1 396.6 524.1 397.0 524.5C397.3 524.7 398.2 524.8 401.4 524.7C403.6 524.6 414.1 524.4 424.8 524.3C443.9 524.2 444.1 524.2 444.6 523.6C444.9 523.4 445.7 521.9 446.2 520.4C447.4 517.3 449.4 512.2 451.2 507.6C453.8 501.2 453.6 502.6 453.4 493.6C453.3 489.2 453.2 482.0 453.0 477.5C452.9 473.0 452.8 468.9 452.8 468.2C452.8 467.6 452.7 463.8 452.5 459.6C451.8 439.9 451.7 439.5 450.2 436.2C448.8 433.3 447.7 431.8 445.2 429.3C440.7 425.1 435.2 422.5 429.0 421.9C427.4 421.7 423.4 420.5 422.6 419.9C421.9 419.4 422.0 418.0 422.8 417.3C424.2 416.2 426.3 416.0 434.2 416.5C438.1 416.7 447.4 417.2 461.5 417.7C464.9 417.9 471.7 418.1 476.6 418.2L485.6 418.5L486.2 417.9C486.5 417.6 487.1 416.2 487.6 414.9C488.1 413.5 489.5 410.0 490.6 407.1C491.8 404.2 493.5 399.8 494.5 397.2C496.2 393.0 498.4 387.2 501.9 378.5C502.6 376.6 504.2 372.5 505.5 369.4C506.7 366.2 508.1 362.7 508.5 361.6C508.9 360.5 509.8 358.2 510.5 356.4C511.2 354.6 513.0 350.2 514.4 346.6C519.2 334.4 521.5 328.6 526.2 316.4C526.8 315.0 527.9 312.0 528.8 309.8C531.7 302.4 534.1 296.2 535.7 292.1C536.6 289.9 537.9 286.6 538.6 284.8C539.4 282.9 540.5 280.0 541.1 278.4C541.8 276.7 542.6 274.6 543.0 273.6C543.4 272.7 544.3 270.4 545.0 268.6C545.7 266.8 547.7 261.6 549.6 256.9C551.4 252.2 553.6 246.7 554.4 244.7C556.1 240.2 556.3 240.0 558.2 240.6C559.6 241.0 563.8 242.1 565.0 242.3C566.4 242.7 566.8 241.5 557.3 265.6C554.7 272.1 551.8 279.4 549.7 284.8C549.1 286.5 547.7 290.1 546.6 292.8C545.6 295.4 544.2 298.9 543.6 300.5C543.0 302.1 542.4 303.6 542.2 303.9C542.1 304.1 541.4 305.9 540.7 307.9C537.0 317.3 536.0 319.9 533.3 326.6C532.0 329.9 530.7 333.3 530.4 334.0C530.0 334.8 529.8 335.5 529.8 335.6C529.8 335.7 529.0 337.6 528.1 339.8C527.3 342.1 526.0 345.2 525.4 346.9C524.1 350.2 521.1 357.8 517.1 367.9C515.6 371.6 514.0 375.8 513.5 377.1C512.4 380.1 507.7 392.1 507.0 393.8C506.1 395.8 502.5 405.2 501.0 409.1C500.7 409.8 499.9 412.1 499.0 414.1C498.0 416.5 497.6 418.0 497.7 418.3C497.8 418.8 498.0 418.8 519.5 418.7C531.4 418.6 546.3 418.3 552.6 418.1C566.5 417.7 586.8 417.3 594.5 417.3L600.2 417.2L601.3 418.0C602.8 419.0 603.5 419.8 603.5 420.6C603.6 421.0 603.4 428.1 603.3 436.2C602.9 452.4 602.9 452.2 601.5 453.3C599.6 454.6 596.8 454.5 595.1 453.0C593.5 451.5 593.0 450.4 591.5 443.8C590.2 438.5 588.2 435.1 586.0 434.7C584.4 434.3 564.9 434.5 554.9 434.9C547.0 435.2 538.3 435.3 517.8 435.4C491.5 435.4 491.0 435.4 490.6 435.9C490.4 436.1 490.0 437.0 489.7 437.7C489.1 439.1 489.1 439.2 489.2 449.5C489.2 455.2 489.4 465.4 489.5 472.1C489.6 478.9 489.8 493.3 489.9 504.1C490.0 521.5 490.1 523.9 490.4 524.3C490.8 524.7 492.4 524.7 517.4 524.7C546.3 524.7 546.6 524.7 550.7 523.3C556.0 521.4 561.2 517.0 563.8 512.1C565.1 509.5 566.3 508.6 568.8 508.4C570.2 508.2 571.0 508.4 572.1 509.4C573.6 510.7 573.5 509.1 573.5 533.9C573.5 555.7 573.5 556.6 573.0 557.2C572.1 558.5 570.3 558.7 567.1 557.7C565.3 557.2 564.8 556.6 564.0 554.6C561.4 548.3 554.4 543.2 546.6 542.0C545.4 541.8 535.9 541.8 517.8 541.8C494.8 541.8 490.7 541.8 490.4 542.1C490.1 542.4 490.0 545.7 489.9 562.7C489.8 573.8 489.6 588.8 489.5 596.1C488.9 629.9 488.9 636.1 489.3 636.6C489.7 636.9 490.4 637.0 496.9 636.8C506.0 636.6 552.4 636.6 562.2 636.8C566.3 636.9 573.2 637.0 577.6 637.1C582.0 637.2 586.1 637.3 586.6 637.4C588.1 637.6 594.5 637.1 597.8 636.5C601.2 635.9 606.5 634.2 609.6 632.6C615.6 629.7 620.5 624.9 623.1 619.1C624.1 616.9 624.8 616.4 627.0 616.3C629.2 616.2 630.3 616.6 631.3 618.2C632.3 619.7 632.2 620.1 629.2 630.4C624.8 645.1 622.1 653.5 621.7 653.9C621.0 654.6 616.6 655.3 613.7 655.1C612.1 655.0 604.1 654.8 595.8 654.6C587.4 654.3 579.3 654.1 577.8 654.1C574.5 654.0 488.8 653.9 480.4 653.9C477.4 654.0 472.9 654.1 470.4 654.2C467.9 654.4 461.4 654.6 456.0 654.8C450.6 654.9 441.9 655.2 436.8 655.4C427.4 655.8 426.0 655.7 425.2 655.2C424.6 654.7 423.8 653.2 423.8 652.6C423.7 651.5 426.0 650.3 429.0 650.0C439.1 648.8 448.8 641.5 451.2 633.2C451.8 631.1 451.9 629.8 452.5 615.5C453.5 592.6 454.2 543.1 453.6 542.1C453.3 541.6 453.0 541.5 451.4 541.5C449.9 541.5 449.5 541.6 449.1 542.0C448.6 542.6 448.4 543.2 440.8 562.5C439.9 564.8 438.6 568.2 437.8 570.1C437.1 572.0 436.2 574.3 435.9 575.1C435.2 576.9 432.9 582.7 429.7 590.9C427.1 597.6 424.0 605.3 419.9 615.9C416.5 624.6 415.0 628.4 412.1 635.8C410.0 641.0 408.5 644.9 405.3 653.0C404.4 655.3 402.8 659.5 401.6 662.4C397.3 673.5 395.0 679.2 394.3 681.1C393.3 683.7 391.8 687.7 390.8 690.0C390.4 691.0 389.6 692.9 389.2 694.1C388.7 695.4 387.4 698.5 386.4 701.1C385.4 703.7 383.7 708.1 382.6 710.9C379.6 718.9 379.4 719.3 378.5 719.2C378.3 719.2 376.3 718.8 374.1 718.2Z"/></svg><span>Luxurious<br>Estetica</span></a>
-    <nav class="menu" aria-label="Sezioni">
+    <button class="panino" type="button" id="panino" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <nav class="menu" id="menu" aria-label="Sezioni">
       <a href="#servizi">Servizi</a>
       <a href="#trova">Trova il tuo</a>
       <a href="#lookbook">Lookbook</a>
       <a href="#refill">Refill</a>
       <a href="#dove">Dove</a>
       <a class="btn btn-scuro js-wa" href="#" data-track="testata_wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Prenota</a>
+      <p class="solo-cel">Via Corsica 66D, Termoli<br>WhatsApp e tel. <a href="tel:+393518177268">351 817 7268</a></p>
     </nav>
   </div>
 </header>
@@ -624,8 +655,18 @@ function apri(el, testo){
 var GENERICO = "Ciao Domenico, ho visto il sito di Luxurious Estetica e vorrei prenotare un appuntamento per le unghie. Quando avresti posto?";
 $$(".js-wa").forEach(function(a){ apri(a, GENERICO); });
 
-/* testata */
-var testata = $("#testata");
+/* testata e menu sanduíche */
+var testata = $("#testata"), panino = $("#panino"), menu = $("#menu");
+function menuApri(su){
+  menu.classList.toggle("aperto", su); panino.setAttribute("aria-expanded", su); panino.setAttribute("aria-label", su ? "Chiudi il menu" : "Apri il menu");
+  document.body.classList.toggle("bloccato", su);
+  if (su) testata.classList.add("menu-su"); else setTimeout(function(){ if (!menu.classList.contains("aperto")) testata.classList.remove("menu-su"); }, 450);
+  if (su) track("menu_apri");
+}
+panino.addEventListener("click", function(){ menuApri(!menu.classList.contains("aperto")); });
+$$("a", menu).forEach(function(a){ a.addEventListener("click", function(){ if (menu.classList.contains("aperto") && !a.classList.contains("js-wa")) menuApri(false); }); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && menu.classList.contains("aperto")){ menuApri(false); panino.focus(); } });
+window.addEventListener("resize", function(){ if (window.innerWidth > 900 && menu.classList.contains("aperto")) menuApri(false); });
 function suScroll(){ testata.classList.toggle("piena", window.scrollY > 30); }
 window.addEventListener("scroll", suScroll, {passive:true}); suScroll();
 
